@@ -1,0 +1,123 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+#
+# Central CodeRabbit configuration for all ramp106 repositories.
+# Repos without their own .coderabbit.yaml inherit these settings automatically.
+# Repos with a local config override this entirely (unless they set inheritance: true).
+
+language: en-US
+early_access: false
+enable_free_tier: false
+tone_instructions: >-
+  Be concise and actionable. Focus on bugs, security issues, and maintainability.
+  Skip stylistic nitpicks that linters already cover. If a PR is trivial or has
+  no meaningful issues, say nothing rather than generating filler feedback.
+
+reviews:
+  profile: chill
+  request_changes_workflow: false
+  high_level_summary: true
+  high_level_summary_placeholder: "@coderabbitai summary"
+
+  # -- Minimal comment output ------------------------------------------------
+  review_status: false
+  commit_status: true
+  fail_commit_status: false
+  collapse_walkthrough: true
+  changed_files_summary: false
+  sequence_diagrams: false
+  estimate_code_review_effort: false
+  assess_linked_issues: false
+  related_issues: false
+  related_prs: false
+  suggested_labels: false
+  suggested_reviewers: false
+  poem: false
+  in_progress_fortune: false
+  enable_prompt_for_ai_agents: false
+
+  # -- Disable pre-merge checks section entirely -----------------------------
+  pre_merge_checks:
+    title:
+      mode: "off"
+    description:
+      mode: "off"
+    docstrings:
+      mode: "off"
+    issue_assessment:
+      mode: "off"
+
+  # -- Disable finishing touches section -------------------------------------
+  finishing_touches:
+    docstrings:
+      enabled: false
+    unit_tests:
+      enabled: false
+
+  # -- Auto review -----------------------------------------------------------
+  auto_review:
+    enabled: true
+    auto_incremental_review: true
+    drafts: false
+    ignore_title_keywords:
+      - WIP
+      - DO NOT MERGE
+      - "[skip review]"
+    ignore_usernames:
+      - dependabot[bot]
+
+  # -- Path filters (org-wide defaults) --------------------------------------
+  path_filters:
+    - "!**/node_modules/**"
+    - "!dist/**"
+    - "!coverage/**"
+    - "!**/pnpm-lock.yaml"
+    - "!**/package-lock.json"
+    - "!**/yarn.lock"
+    - "!**/*.snap"
+    - "!**/*.generated.*"
+
+  # -- Tools -----------------------------------------------------------------
+  tools:
+    eslint:
+      enabled: true
+    biome:
+      enabled: false
+    markdownlint:
+      enabled: true
+    github-checks:
+      enabled: true
+      timeout_ms: 90000
+    hadolint:
+      enabled: true
+    gitleaks:
+      enabled: true
+    shellcheck:
+      enabled: true
+    languagetool:
+      enabled: false
+    yamllint:
+      enabled: true
+    ast-grep:
+      essential_rules: true
+
+chat:
+  auto_reply: true
+  art: false
+  integrations:
+    linear:
+      usage: enabled
+
+knowledge_base:
+  opt_out: false
+  web_search:
+    enabled: true
+  learnings:
+    scope: auto
+  issues:
+    scope: auto
+  pull_requests:
+    scope: auto
+  linear:
+    usage: enabled
+  code_guidelines:
+    enabled: true
